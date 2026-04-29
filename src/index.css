@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  
+  --color-bg-main: var(--bg-main);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-subtle: var(--bg-subtle);
+  
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  
+  --color-border-main: var(--border-main);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  :root {
+    /* Core Brand — Warm Coral / Sunset */
+    --primary: #e8553a;
+    --primary-hover: #d44527;
+    --secondary: #f59e42;
+    --accent: #7c3aed;
+    
+    /* Backgrounds — Warm cream whites */
+    --bg-main: #faf8f6;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f3f0ec;
+    
+    /* Text — Warm dark */
+    --text-main: #2c1810;
+    --text-muted: #8c7a6e;
+    
+    /* Borders */
+    --border-main: #e8e0d8;
+
+    /* Semantic */
+    --success: #16a34a;
+    --warning: #ea8c00;
+    --danger: #dc2626;
+  }
+  
+  :root.dark {
+    /* Core Brand — Luminous Coral */
+    --primary: #f97066;
+    --primary-hover: #fca5a1;
+    --secondary: #fbbf24;
+    --accent: #a78bfa;
+    
+    /* Backgrounds — Warm dark */
+    --bg-main: #161211;
+    --bg-surface: #221c1a;
+    --bg-subtle: #2e2623;
+    
+    /* Text — Warm off-white */
+    --text-main: #f5ede8;
+    --text-muted: #a89585;
+    
+    /* Borders */
+    --border-main: #3d3230;
+
+    /* Semantic */
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --danger: #f87171;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    @apply antialiased;
+  }
+
+  /* ─── Theme Toggle Circular Reveal ─── */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+    animation: blur-out 500ms ease-in-out forwards;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 9999;
+  }
+
+  @keyframes blur-out {
+    0% { filter: blur(0px); opacity: 1; }
+    100% { filter: blur(6px); opacity: 0.5; }
+  }
+
+  /* Smooth global transitions for theme switching only */
+  body, body * {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--border-main);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  /* ─── Surface Card ─── */
+  .glass-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-main);
+    @apply rounded-2xl shadow-sm;
+  }
+
+  .glass-card:hover {
+    @apply shadow-md;
+  }
+
+  /* ─── Glow effects ─── */
+  .glow-primary {
+    box-shadow: 0 0 24px rgba(15, 118, 110, 0.08);
+  }
+
+  :root.dark .glow-primary {
+    box-shadow: 0 0 24px rgba(45, 212, 191, 0.1);
+  }
+
+  .active-ring {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  /* ─── Badge styles ─── */
+  .badge-success {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    color: var(--success);
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    color: var(--warning);
+  }
+
+  .badge-danger {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    color: var(--danger);
+  }
+
+  /* ─── Animations ─── */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.3s ease-out forwards;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .animate-pulse-dot {
+    animation: pulse-dot 1.5s ease-in-out infinite;
+  }
+
+  /* ─── Toast Animations ─── */
+  @keyframes slideInRight {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(120%); opacity: 0; }
+  }
+}
